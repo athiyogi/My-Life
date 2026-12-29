@@ -28,7 +28,7 @@ button.grid{margin:6px 12px 0;width:calc(100% - 24px);padding:8px}
 .bar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;gap:8px;background:var(--card);border-top:1px solid var(--line);padding:4px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 .bar .on{color:var(--link);font-weight:800}.bar .in,.bar .out{color:var(--on);border:0;font-weight:600}.bar .in{background:#027a4f}.bar .out{background:#ab0720}
 .fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(76px + env(safe-area-inset-bottom,0px));width:auto;border-radius:30px;background:#a80752;color:#fff;border:0;font-weight:600;padding:12px 20px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:auto;padding:4px 10px;font-size:.8rem;font-weight:800}.ht{font-size:.8rem;font-weight:800}.dt{font-size:.75rem;font-weight:600}.hd{font-weight:800}.month{display:grid;grid-template-columns:52px 1fr 52px;gap:6px}.scroll{overflow-x:auto;padding:8px}.cal{display:grid;grid-template-columns:repeat(7,minmax(78px,1fr));background:var(--card)}.dow{text-align:center;font-size:.7rem;font-weight:800;background:var(--line);padding:4px}.cell{margin:0;border-radius:0;min-height:96px;padding:3px;text-align:left;font-size:.68rem;line-height:1.35;overflow-wrap:anywhere;display:flex;flex-direction:column}.cell.dim{opacity:.45}.card.total{display:block;width:100%;border:0;font-weight:800}.day{text-align:center;color:var(--mut);font-size:.8rem;font-weight:600;margin:14px 0 0}.bal{display:inline-block;padding:0 8px;border-radius:4px}.bal.pos{background:var(--ti);color:var(--in)}.bal.neg{background:var(--to);color:var(--out)}.sub{padding:0 24px}.tag{display:grid;grid-template-columns:1fr auto auto;gap:6px}.tag button{width:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:auto;padding:4px 10px;font-size:.8rem;font-weight:800}.ht{font-size:.8rem;font-weight:800}.dt{font-size:.75rem;font-weight:600}.hd{font-weight:800}.when{display:grid;grid-template-columns:1fr auto auto auto;gap:4px}.when select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;margin-top:8px}.month{display:grid;grid-template-columns:52px 1fr 52px;gap:6px}.scroll{overflow-x:auto;padding:8px}.cal{display:grid;grid-template-columns:repeat(7,minmax(78px,1fr));background:var(--card)}.dow{text-align:center;font-size:.7rem;font-weight:800;background:var(--line);padding:4px}.cell{margin:0;border-radius:0;min-height:96px;padding:3px;text-align:left;font-size:.68rem;line-height:1.35;overflow-wrap:anywhere;display:flex;flex-direction:column}.cell.dim{opacity:.45}.card.total{display:block;width:100%;border:0;font-weight:800}.day{text-align:center;color:var(--mut);font-size:.8rem;font-weight:600;margin:14px 0 0}.bal{display:inline-block;padding:0 8px;border-radius:4px}.bal.pos{background:var(--ti);color:var(--in)}.bal.neg{background:var(--to);color:var(--out)}.sub{padding:0 24px}.tag{display:grid;grid-template-columns:1fr auto auto;gap:6px}.tag button{width:auto}
 @media print{.bar,.fab,input{display:none}}
 </style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0752ab">
 </head><body><main id="app"></main>
@@ -73,6 +73,13 @@ app.append(el('div','top',el('div','who',back,el('b','','Edit hashtag'))),el('di
 btn('Save changes',()=>{const g=clean(n.value);if(g==='#')return;if(g!==old){S.tags=[...new Set(myTags().map(t=>t===old?g:t))];S.tx.forEach(x=>x.note=(x.note||'').replace(/#[^\s#,.]+/g,t=>t.toLowerCase()===old?g:t));save()}close()},'pri'),
 sure('Delete this hashtag',()=>{S.tags=myTags().filter(t=>t!==old);save();close()})))}
 let from=now().slice(0,8)+'01',to=now().slice(0,10);
+function spaced(text,known){const k=[...known].sort((a,b)=>b.length-a.length);
+return text.replace(/#[^\s#,.]+/g,t=>{const m=k.find(g=>t.toLowerCase().startsWith(g));return m&&m.length<t.length?m+' '+t.slice(m.length):t})}
+function whenInput(v){const box=el('div','when'),d=inp('Date','date',v.slice(0,10)),H=+v.slice(11,13);
+const sel=(label,list,cur)=>{const x=el('select','',...list.map(o=>{const e=el('option','',o);e.value=o;return e}));x.value=cur;x.setAttribute('aria-label',label);return x};
+const pad=n=>String(n).padStart(2,'0');
+const h=sel('Hour',Array.from({length:12},(_,i)=>String(i+1)),String(H%12||12)),m=sel('Minute',Array.from({length:60},(_,i)=>pad(i)),v.slice(14,16)),ap=sel('AM or PM',['AM','PM'],H<12?'AM':'PM');
+box.append(d,h,m,ap);Object.defineProperty(box,'value',{get:()=>d.value?d.value+'T'+pad(+h.value%12+(ap.value==='PM'?12:0))+':'+m.value:''});return box}
 function report(){
 const back=btn('←',()=>{view='home';pick=null;draw()});back.setAttribute('aria-label','Back');
 const f=inp('From','date',from),t=inp('To','date',to);
@@ -120,9 +127,9 @@ app.append(el('div','top',el('div','who',back,el('b','','Edit entry'))));
 let sign=x.v<0?-1:1;const gave=btn('You gave',()=>pickSign(-1)),got=btn('You got',()=>pickSign(1));
 function pickSign(n){sign=n;gave.className=n<0?'pri':'';got.className=n>0?'pri':''}
 pickSign(sign);
-const m=inp('Amount ₹','number',Math.abs(x.v)),note=inp('Note, #hashtag','text',x.note||''),d=inp('Date','datetime-local',x.d);
+const m=inp('Amount ₹','number',Math.abs(x.v)),note=inp('Note, #hashtag','text',x.note||''),d=whenInput(x.d);
 app.append(el('div','pad',el('div','two',gave,got),m,note,tagBox(note),d,
-btn('Save changes',()=>{if(!(+m.value>0)||!d.value){m.focus();return}x.v=sign*m.value;x.note=note.value;x.d=d.value;save();close()},'pri'),
+btn('Save changes',()=>{if(!(+m.value>0)||!d.value){m.focus();return}x.v=sign*m.value;note.value=spaced(note.value,myTags());x.note=note.value;x.d=d.value;save();close()},'pri'),
 sure('Delete this entry',()=>{S.tx=S.tx.filter(y=>y!==x);save();close()})))}
 let prof=null;
 function dp(a){const b=btn('',()=>{prof=a.id;form=null;draw()});b.append(av(a));b.setAttribute('aria-label','Edit profile');return b}
@@ -131,24 +138,25 @@ const back=btn('←',close);back.setAttribute('aria-label','Back');
 const n=inp('Account name','text',a.n);
 app.append(el('div','top',el('div','who',back,el('b','','Edit profile'))),el('div','pad',el('p','','Profile photo'),av(a),photo(a),n,btn('Save',()=>{a.n=n.value.trim()||a.n;save();close()},'pri')))}
 function ledger(a){const all=!a;
-const back=btn('←',()=>{open=null;form=null;draw()});back.setAttribute('aria-label','Back');
+const back=btn('←',()=>{if(form)form=null;else open=null;draw()});back.setAttribute('aria-label','Back');
 const top=el('div','top',el('div','who',back,...(all?[el('b','','Cashbook')]:[dp(a),el('b','',a.n)])));app.append(top);
 const tx=all?S.tx.filter(x=>mine().some(y=>y.id===x.a)):S.tx.filter(x=>x.a===a.id);
 const v=sum(tx);top.append(el('div','card',el('div','','Balance'),amt(v)));
 if(!all){
-if(form){const m=inp((form<0?'You gave':'You got')+' ₹ amount','number'),note=inp('Note, #hashtag'),d=inp('Date','datetime-local',now());
-app.append(el('div','pad',m,note,tagBox(note),d,btn('Save',()=>{if(!(+m.value>0)||!d.value){m.focus();return}S.tx.push({id:uid(),a:a.id,v:form*m.value,d:d.value,note:note.value});form=null;save();draw()},'pri')));setTimeout(()=>m.focus())}}
+if(form){const m=inp((form<0?'You gave':'You got')+' ₹ amount','number'),note=inp('Note, #hashtag'),d=whenInput(now());
+app.append(el('div','pad',m,note,tagBox(note),d,btn('Save',()=>{if(!(+m.value>0)||!d.value){m.focus();return}note.value=spaced(note.value,myTags());S.tx.push({id:uid(),a:a.id,v:form*m.value,d:d.value,note:note.value});form=null;save();draw()},'pri')));setTimeout(()=>m.focus())}}
 let run=0;const rows=[...tx].sort((x,y)=>x.d.localeCompare(y.d)).map(x=>{run=Math.round((run+x.v)*100)/100;
 const name=all?S.acc.find(y=>y.id===x.a).n+' · ':'';
 const r=btn('',()=>{eid=x.id;form=null;draw();scrollTo(0,0)},'grid');
 r.append(el('span','',el('small','dt',when(x.d)),name,...(x.note||'').split(/(#[^\s#,.]+)/).map((p,i)=>i%2?el('span','ht',p):p),el('div','',el('small','bal '+(run<0?'neg':'pos'),'Bal. '+(run<0?'−':'')+rs(run)))),el('b','out',x.v<0?Math.abs(x.v).toLocaleString('en-IN'):''),el('b','in',x.v>0?x.v.toLocaleString('en-IN'):''));r.day=x.d.slice(0,10);return r}).reverse().flatMap((r,i,l)=>i&&l[i-1].day===r.day?[r]:[el('p','day',new Date(r.day+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})),r]);
+if(form&&!all)return;
 app.append(el('div','grid pad',el('small','','Entries'),el('small','out hd','You gave'),el('small','in hd','You got')),...rows);
 if(!all)app.append(el('div','bar',btn('You gave ₹',()=>{form=-1;draw();scrollTo(0,0)},'out'),btn('You got ₹',()=>{form=1;draw();scrollTo(0,0)},'in')))}
 let cm=now().slice(0,7),day=null;
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let stu=false,who=null,stName=null;
 const students=()=>S.students??[...new Set(Object.values(S.cal||{}).flatMap(tags))];
-const classes=g=>Object.keys(S.cal).filter(k=>k.startsWith(cm)).sort().flatMap(k=>S.cal[k].split('\n').filter(l=>!l.includes('❌')&&tags(l).includes(g)).map(l=>({k,l})));
+const classes=g=>Object.keys(S.cal).filter(k=>k.startsWith(cm)).sort().flatMap(k=>S.cal[k].split('\n').filter(l=>!l.includes('❌')&&tags(spaced(l,students())).includes(g)).map(l=>({k,l})));
 const nice=k=>new Date(k+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',weekday:'short'});
 function attendance(){
 const back=btn('←',()=>{stu=false;who=null;stName=null;draw()});back.setAttribute('aria-label','Back');
@@ -177,9 +185,9 @@ btn('Week starts: '+(S.mon?'Monday':'Sunday'),()=>{S.mon=!S.mon;save();draw()}))
 function dayEdit(){const close=()=>{day=null;draw()};
 const back=btn('←',close);back.setAttribute('aria-label','Back');
 const t=el('textarea','');t.rows=8;t.value=S.cal[day]||'';t.placeholder='One class per line, e.g. 6 AM #name';t.setAttribute('aria-label','Classes');
-const marks=el('div','chips',...['❌','🔥','🧘'].map(m=>btn(m,()=>{t.setRangeText(m,t.selectionStart,t.selectionEnd,'end');t.focus()})));
+const marks=el('div','chips',...['❌','🧍‍♂️','🧘'].map(m=>btn(m,()=>{t.setRangeText(m,t.selectionStart,t.selectionEnd,'end');t.focus()})));
 app.append(el('div','top',el('div','who',back,el('b','',new Date(day+'T00:00').toLocaleDateString('en-IN',{dateStyle:'full'})))),
-el('div','pad',t,marks,el('small','','Tap a student to tag the class at the cursor'),el('div','chips',...students().map(g=>btn(g,()=>{t.setRangeText(' '+g,t.selectionStart,t.selectionEnd,'end');t.focus()}))),btn('Save',()=>{const v=t.value.trim();S.students=[...new Set([...students(),...tags(v)])];if(v)S.cal[day]=v;else delete S.cal[day];save();close()},'pri')))}
+el('div','pad',t,marks,el('small','','Tap a student to tag the class at the cursor'),el('div','chips',...students().map(g=>btn(g,()=>{t.setRangeText(' '+g+' ',t.selectionStart,t.selectionEnd,'end');t.focus()}))),btn('Save',()=>{const v=spaced(t.value.trim(),students());S.students=[...new Set([...students(),...tags(v)])];if(v)S.cal[day]=v;else delete S.cal[day];save();close()},'pri')))}
 function more(){const me=S.me??={n:'My Life'};
 const n=inp('Your profile name','text',me.n);n.onchange=()=>{me.n=n.value.trim()||'My Life';save()};
 const out=el('p',''),text=el('textarea','');text.hidden=true;
