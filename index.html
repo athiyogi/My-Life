@@ -2,8 +2,8 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Money Book</title>
-<meta name="claude:search" content="Money Book. தமிழ் கணக்குப் புத்தக ஆப்: பணப்பை, வங்கி, முதலீடு, நபர் கணக்குகளில் வரவு செலவு பதிவு. A Tamil ledger app with running balances for accounts and people.">
+<title>AuraBook</title>
+<meta name="claude:search" content="AuraBook. தமிழ் கணக்குப் புத்தக ஆப்: பணப்பை, வங்கி, முதலீடு, நபர் கணக்குகளில் வரவு செலவு பதிவு. A Tamil ledger app with running balances for accounts and people.">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;800&family=Catamaran&family=Kavivanar&family=Meera+Inimai&family=Caveat&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef0f3;--card:#fff;--ink:#1c2330;--mut:#667085;--line:#e1e4ea;--main:#0752ab;--on:#fff;--link:#0752ab;--in:#027a4f;--out:#ab0720;--ti:#eef8f3;--to:#fcf0f1;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -31,7 +31,7 @@ button.grid{margin:6px 12px 0;width:calc(100% - 24px);padding:8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{width:auto;padding:4px 10px;font-size:.8rem;font-weight:800}.ht{font-size:.8rem;font-weight:800}.dt{font-size:.75rem;font-weight:600}.hd{font-weight:800}:root{--btn:#d5dbe5;--btnfg:#1c2330}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--btn:#4a5d7c;--btnfg:#fff}}:root[data-theme="dark"]{--btn:#4a5d7c;--btnfg:#fff}[hidden]{display:none!important}
 .catbar:not(.plainbar) button{flex:0 0 27%;background:#4a5d7c;color:#fff;border:0;padding-left:4px;padding-right:4px}.catbar.exp{background:#fde2e2;border-color:#c0262c}.catbar.inc{background:#dcf5e3;border-color:#137a43}.catbar.exp :is(input,b),.catbar.inc :is(input,b){color:#1c2330}
 .chips button.exp,button.kind.exp.on{background:#fbd5d5;border:1px solid #c0262c;color:#5c0f12}.chips button.inc,button.kind.inc.on{background:#cdf0d8;border:1px solid #137a43;color:#0b3d22}button.kind.exp{border-color:#c0262c}button.kind.inc{border-color:#137a43}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-top:10px}.stats b{display:block;font-size:1.1rem}
+.stats{display:grid;grid-template-columns:1fr;gap:6px;text-align:center;margin-top:10px}.stats b{display:block;font-size:1.1rem}
 .hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.hold img{pointer-events:none}.pname{display:block;font-size:1.2rem;font-weight:800}
 .bk img.dk{display:none}:root[data-theme="dark"] .bk img.dk{display:block}:root[data-theme="dark"] .bk img.lt{display:none}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bk img.dk{display:block}:root:not([data-theme="light"]) .bk img.lt{display:none}}
 .loadbox{margin-top:8px;border:1px solid #1f9aa080;border-radius:14px;background:#1f9aa01f}.loadbox>.bk{margin:0;border:0;background:none}.slot:not(:empty){padding:0 12px 12px;overflow-wrap:anywhere}.prog{height:6px;border-radius:3px;background:#ffffff40;margin-top:10px}.prog i{display:block;height:100%;border-radius:3px;background:#7dd3fc}.plainbar{padding-left:4px}.count{text-align:right}button.wide{min-height:52px}
@@ -57,10 +57,13 @@ button.slate{background:#4a5d7c;color:#fff;border:0;font-weight:600}.two{display
 .pad .catbar{margin-top:14px}.pad>input[type=month]{padding:6px 10px}.pad .catbar input{padding:6px}
 .top .card>div:first-child{font-weight:800;font-size:1.25rem;align-self:center}.card{align-items:center}
 .bar:not(.nav){justify-content:center;gap:16px}.bar:not(.nav) button{flex:0 1 150px;min-height:58px;font-size:1.1rem;border-radius:14px}
-button.cell:disabled{cursor:default;color:var(--ink)}.chips button.key{margin-left:auto;min-width:56px;font-size:1.4rem}.chips button.key+button.key{margin-left:0}.chips button.drag{touch-action:none;width:auto}
+button.cell:disabled{cursor:default;color:var(--ink)}.chips button.key{margin-left:auto;min-width:56px;font-size:1.4rem}.chips button.key~button.key{margin-left:0}.chips button.key.on{background:var(--main);color:#fff}.chips button.drag{touch-action:none;width:auto}
+.strip:has(.fontbtn)>.fontbtn{flex:2.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.strip:has(.fontbtn)>select{flex:1}.strip:has(.fontbtn)>input[type=color]{flex:0 0 48px}
+.fmt.bold{font-weight:800}.fmt.italic{font-style:italic}.fmt.underline{text-decoration:underline}.mini-l{font-size:.7rem;text-align:center}.mini-l input{height:30px;margin:0;width:100%}
+.page .text{touch-action:pan-y}.tbox{position:absolute;z-index:2;max-width:90%}.page .tbox .text{position:static;min-width:40px;padding:0 4px;overflow:visible;outline:0}.tbox .grip{position:absolute;left:-4px;top:-20px;font-size:16px;color:#0752ab;touch-action:none;padding:0 6px;opacity:0}.tbox:focus-within .grip,.tbox:active .grip{opacity:1}
 </style><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0752ab">
+<link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0752ab">
 </head><body><main id="app"></main>
 <script>
 const app=document.getElementById('app');
@@ -164,8 +167,8 @@ const f=inp('From','date',from),t=inp('To','date',to);
 f.onchange=()=>{from=f.value;pick=null;draw()};t.onchange=()=>{to=t.value;pick=null;draw()};
 const inRange=S.tx.filter(x=>{const d=x.d.slice(0,10);return d>=from&&d<=to&&x.note!=='Opening balance'&&x.note!=='தொடக்க இருப்பு'&&S.acc.find(a=>a.id===x.a)?.k==='own'});
 const got=inRange.filter(x=>x.v>0),spent=inRange.filter(x=>x.v<0),total=(t,v,c)=>el('div','',el('small','',t),el('b',c,(v<0?'−':'')+rs(v)));
-app.append(el('div','top',el('div','who',back,el('b','','Analytics'))),el('div','pad',el('div','two dates',el('label','','From',f),el('label','','To',t)),el('div','stats',total('Received',sum(got),'in'),total('Spent',Math.abs(sum(spent)),'out'),total('Difference',sum(inRange),sum(inRange)<0?'out':'in'))));
-const group=(title,data,inc)=>{const g=new Map();data.forEach(x=>{const l=tags(x.note).filter(k=>isInc(k)===inc);(l.length?l:['No category']).forEach(k=>g.set(k,[...(g.get(k)||[]),x]))});app.append(el('h3','pad',title));if(!data.length)app.append(el('p','pad','No entries between these dates.'));
+app.append(el('div','top',el('div','who',back,el('b','','Analytics'))),el('div','pad',el('div','two dates',el('label','','From',f),el('label','','To',t)),el('div','stats',total('Spent',Math.abs(sum(spent)),'out'))));
+const group=(title,data,inc)=>{const g=new Map();data.forEach(x=>{const l=tags(x.note).filter(k=>isInc(k)===inc);l.forEach(k=>g.set(k,[...(g.get(k)||[]),x]))});app.append(el('h3','pad',title));if(!data.length)app.append(el('p','pad','No entries between these dates.'));
 [...g].sort((a,b)=>Math.abs(sum(b[1]))-Math.abs(sum(a[1]))).forEach(([k,l])=>{const key=title+k,r=btn('',()=>{pick=pick===key?null:key;draw()},'row');r.append(el('span','',el('span','ht',k),el('small','',l.length+' entries')),el('b',inc?'in':'out',rs(sum(l))));app.append(r);
 if(pick===key)app.append(el('div','sub',...l.sort((a,b)=>b.d.localeCompare(a.d)).map(x=>el('p','',when(x.d)+' · '+rs(x.v),el('small','',x.note)))))})};
 group('Spent by category',spent,false);group('Received by category',got,true)}
@@ -279,6 +282,7 @@ const warn=el('p','out'),t=el('textarea','');t.rows=8;t.wrap='off';
 t.addEventListener?.('beforeinput',e=>{if(e.inputType!=='deleteContentBackward'||t.selectionStart!==t.selectionEnd)return;const at=t.selectionStart,low=t.value.toLowerCase();for(const g of [...students()].sort((a,b)=>b.length-a.length)){const from=low.lastIndexOf(g,at-1);if(from>=0&&at>from&&at<=from+g.length){e.preventDefault();t.setRangeText('',from,from+g.length,'end');return}}});t.value=S.cal[day]||'';t.placeholder='One class per line, e.g. 6 AM #name';t.setAttribute('aria-label','Classes');
 const marks=el('div','chips',...['❌','🧍‍♂️','🧘'].map(m=>btn(m,()=>{t.setRangeText(m,t.selectionStart,t.selectionEnd,'end');t.focus()})));
 const key=(label,name,fn)=>{const b=btn(label,fn,'key');b.setAttribute('aria-label',name);b.onpointerdown=e=>e.preventDefault();return b};
+t.inputMode='none';const kb=key('⌨','Keyboard',()=>{const on=t.inputMode==='none';t.inputMode=on?'text':'none';kb.classList.toggle('on',on);t.blur();t.focus()});marks.append(kb);
 marks.append(key('⏎','New line',()=>{t.setRangeText('\n',t.selectionStart,t.selectionEnd,'end')}),key('⌫','Backspace',()=>{let a=t.selectionStart,b=t.selectionEnd;if(a===b){const head=t.value.slice(0,a),tag=students().find(g=>head.toLowerCase().endsWith(g));a-=tag?tag.length:(Array.from(head).pop()||'').length}t.setRangeText('',a,b,'end')}));
 app.append(el('div','top',el('div','who',back,el('b','',new Date(day+'T00:00').toLocaleDateString('en-IN',{dateStyle:'full'})))),
 el('div','pad',t,warn,marks,el('small','','Tap a student to tag the class at the cursor'),el('div','chips',...students().map(g=>btn(g,()=>{t.setRangeText(' '+g+' ',t.selectionStart,t.selectionEnd,'end');t.focus()}))),btn('Save',()=>{const v=spaced(t.value.trim(),students());const bad=tags(v).filter(g=>!students().includes(g));if(bad.length&&t.dataset.ok!==v){t.dataset.ok=v;warn.textContent='Not a student: '+bad.join(' ')+'. Fix it, or tap Save again to keep the text without counting it.';return}if(v)S.cal[day]=v;else delete S.cal[day];save();close()},'pri')))}
@@ -328,7 +332,7 @@ function ask(title,pw,done){const v=el('div','veil'),i=inp(title,pw?'password':'
 const hash=v=>[...'mb'+v].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);
 function newPin(then){ask('New 4-digit PIN',true,a=>{if(!/^\d{4}$/.test(a)){alert('Enter 4 digits.');return}ask('Type the PIN again',true,b=>{if(a!==b){alert('PINs do not match.');return}S.pin=hash(a);save();then()})})}
 function openHidden(){const go=()=>{folder='*hidden';draw()};if(S.pin===undefined)newPin(go);else ask('Enter PIN',true,v=>hash(v)===S.pin?go():alert('Wrong PIN.'))}
-const blank=n=>!n.title&&!n.items?.length&&!n.photos?.length&&!n.audio?.length&&!n.text&&!n.when&&!n.note&&!n.time&&!n.set&&!n.pin&&(n.pages||[]).every(p=>!p.html?.replace(/<[^>]*>|&nbsp;/g,'').trim()&&!p.draw&&!p.bg&&!p.pics?.length&&!p.audio?.length&&(p.tpl||'plain')==='plain'&&(p.border||'none')==='none');
+const blank=n=>!n.title&&!n.items?.length&&!n.photos?.length&&!n.audio?.length&&!n.text&&!n.when&&!n.note&&!n.time&&!n.set&&!n.pin&&(n.pages||[]).every(p=>!p.html?.replace(/<[^>]*>|&nbsp;/g,'').trim()&&!p.draw&&!p.bg&&!p.pics?.length&&!p.boxes?.length&&!p.audio?.length&&(p.tpl||'plain')==='plain'&&(p.border||'none')==='none');
 function notes(){S.folders??=[];if(ready&&N.some(blank)){N=N.filter(n=>!blank(n));saveN()}const hid=folder==='*hidden';
 const list=N.filter(n=>hid?n.hidden:!n.hidden&&(n.folder||null)===folder).sort(order(n=>n.at||0));
 app.append(el('div','top',el('b','',hid?'{Hidden}Hidden':folder?'{Folder}'+folder:'Notes')));
@@ -366,8 +370,22 @@ for(let y=32;y<h;y+=32){if(['ruled','diary','todo','grid','planner'].includes(t)
 if(t==='grid')for(let a=32;a<w;a+=32)line(a,0,a,h);if(t==='planner')line(w*.25,0,w*.25,h);if(t==='diary'){x.strokeStyle='#e58';line(34,0,34,h);x.fillText('Date:',w-90,20)}return c.toDataURL()})()}
 function layers(n,s,w,h){const t=el('img','layer');t.src=tplImg(n.tpl||'plain',400,Math.round(400*h/w));t.alt='';s.append(t);if(n.bg){const b=el('img','layer cover');b.src=n.bg;b.alt='';b.style.opacity=n.bgo??.25;s.append(b)}}
 function frame(n,s){const k=n.border||'none',col=n.bc||'#0752ab';if(k==='none')return;const f=el('div','frame '+k);f.style.color=col;if(k==='floral'||k==='corner')['tl','tr','bl','br'].forEach(q=>f.append(el('span',q,k==='floral'?'🌸':'')));else f.style.borderStyle=k;s.append(f)}
+let lastFont='';
+function textBox(p,s,q){const box=el('div','tbox'),h=el('span','grip','✥'),t=el('div','text boxed');box.style.left=q.x+'%';box.style.top=q.y+'%';t.contentEditable='true';t.innerHTML=safeHtml(q.html);h.setAttribute('data-html2canvas-ignore','true');
+t.oninput=()=>{q.html=t.innerHTML;saveN()};pinch(t);t.onblur=()=>{if(!t.textContent.trim()&&p.boxes.includes(q)){p.boxes.splice(p.boxes.indexOf(q),1);box.remove();saveN()}};
+h.onpointerdown=e=>{e.preventDefault();const r=s.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=q.x,oy=q.y;h.setPointerCapture(e.pointerId);h.onpointermove=v=>{q.x=Math.max(0,Math.min(90,ox+(v.clientX-sx)*100/r.width));q.y=Math.max(0,Math.min(95,oy+(v.clientY-sy)*100/r.height));box.style.left=q.x+'%';box.style.top=q.y+'%'};h.onpointerup=()=>{h.onpointermove=null;saveN()}};box.append(h,t);return box}
+function freeText(p,s,main){(p.boxes??=[]).forEach(q=>s.append(textBox(p,s,q)));
+main.addEventListener?.('click',e=>{if(e.target!==main)return;const end=document.createRange();end.selectNodeContents(main);const used=main.textContent?end.getBoundingClientRect().bottom:main.getBoundingClientRect().top;if(e.clientY<used+30)return;const r=s.getBoundingClientRect(),q={x:Math.min(80,(e.clientX-r.left)*100/r.width),y:(e.clientY-r.top-12)*100/r.height,html:''};p.boxes.push(q);const b=textBox(p,s,q);s.append(b);b.lastChild.focus()})}
+function picked(){if(!range||!range.startContainer.isConnected){alert('Select some text first.');return null}return range.startContainer.parentElement.closest('.text')}
+function gradient(a,b){const t=picked();if(!t)return;const chars=Array.from(range.toString()),mix=(i)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.substr(k,2),16)+(parseInt(b.substr(k,2),16)-parseInt(a.substr(k,2),16))*i/Math.max(1,chars.length-1)).toString(16).padStart(2,'0')).join('');
+const f=document.createDocumentFragment();chars.forEach((c,i)=>{const x=el('span','',c);x.style.color=mix(i);f.append(x)});range.deleteContents();range.insertNode(f);t.oninput()}
+function lift(p){const t=picked();if(!t||t.classList.contains('boxed')){if(t)alert('Use the ✥ handle to move this box.');return}const s=t.parentElement.getBoundingClientRect(),r=range.getBoundingClientRect(),d=el('div','',range.extractContents());(p.boxes??=[]).push({x:Math.min(80,(r.left-s.left)*100/s.width),y:Math.min(90,(r.top-s.top)*100/s.height+4),html:d.innerHTML});range=null;t.oninput();draw()}
+function pinch(t){let span=null,from=0,size=18;const gap=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+t.addEventListener?.('touchstart',e=>{if(e.touches.length!==2||!range||!t.contains(range.startContainer))return;e.preventDefault();from=gap(e);size=parseFloat(getComputedStyle(range.startContainer.parentElement).fontSize);span=el('span','');span.append(range.extractContents());span.querySelectorAll('[style]').forEach(x=>x.style.fontSize='');range.insertNode(span);range.selectNodeContents(span)},{passive:false});
+t.addEventListener?.('touchmove',e=>{if(span&&e.touches.length===2){e.preventDefault();span.style.fontSize=Math.max(8,Math.min(120,size*gap(e)/from))+'px'}},{passive:false});
+t.addEventListener?.('touchend',()=>{if(span){span=null;t.oninput()}})}
 function sheet(n,p,i){const [w,h]=(n.paper||'210/297').split('/').map(Number),s=el('div','page'+(tool==='design'&&i===pi?' sel':''));s.style.aspectRatio=w+'/'+h;layers(p,s,w,h);frame(p,s);s.onclick=()=>{if(pi!==i){pi=i;if(tool==='design')draw()}};
-const t=el('div','text t-'+(p.tpl||'plain'));t.contentEditable='true';t.innerHTML=safeHtml(p.html);t.style.fontFamily='"'+(n.font||'Noto Sans Tamil')+'"';t.onfocus=()=>pi=i;t.oninput=()=>{p.html=t.innerHTML;saveN()};s.append(t);
+const t=el('div','text t-'+(p.tpl||'plain'));t.contentEditable='true';t.innerHTML=safeHtml(p.html);t.style.fontFamily='"'+(n.font||'Noto Sans Tamil')+'"';t.onfocus=()=>pi=i;t.oninput=()=>{p.html=t.innerHTML;saveN()};s.append(t);pinch(t);freeText(p,s,t);
 p.pics.forEach((q,j)=>{const m=el('img','pic');m.src=q.src;m.alt='Photo';const place=()=>{m.style.left=q.x+'%';m.style.top=q.y+'%';m.style.width=q.w+'%'};place();
 m.onpointerdown=e=>{const r=s.getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=q.x,oy=q.y;let moved=false;m.setPointerCapture(e.pointerId);m.onpointermove=v=>{moved=true;q.x=ox+(v.clientX-sx)*100/r.width;q.y=oy+(v.clientY-sy)*100/r.height;place()};m.onpointerup=()=>{m.onpointermove=null;saveN();if(!moved){pi=i;sp=j;tool='photo';draw()}}};s.append(m)});
 const c=el('canvas','ink'+(tool==='draw'?' on':''));c.width=800;c.height=Math.round(800*h/w);
@@ -410,7 +428,7 @@ const tick=()=>{if(!recorder||box.isConnected===false)return;const on=recorder.s
 if(on&&rec.an){const a=new Uint8Array(rec.an.frequencyBinCount);rec.an.getByteFrequencyData(a);bars.forEach((x,i)=>x.style.height=4+a[i]/10+'px')}setTimeout(tick,120)};setTimeout(tick,0);return box}
 function fontPicker(n){const L=[['Noto Sans Tamil','Tamil','தமிழ் · Tamil script'],['Catamaran','Tamil','தமிழ் · Modern sans'],['Kavivanar','Tamil','தமிழ் · கவிவாணர்'],['Meera Inimai','Tamil','தமிழ் · மீரா இனிமை'],['Caveat','Script','Handwriting'],['Pacifico','Script','Script preview'],['serif','English','Serif preview'],['monospace','English','Monospace preview']];let tab='All',q='';
 sheetDialog((d,show)=>{const list=el('div',''),find=inp('Search fonts…','search',q),fav=S.favFonts??=[];
-const fill=()=>list.replaceChildren(...L.filter(([f,g])=>(tab==='All'||g===tab)&&f.toLowerCase().includes(q.toLowerCase())).map(([f,g,t])=>{const b=btn('',()=>{shut();if(range&&range.startContainer.isConnected)format('fontName',f);else{n.font=f;saveN();draw()}},'fontrow'+((n.font||'Noto Sans Tamil')===f?' on':''));const sm=el('small','',t);sm.style.fontFamily='"'+f+'"';b.append(el('span','',f,sm));const star=btn(fav.includes(f)?'★':'☆',()=>{S.favFonts=fav.includes(f)?fav.filter(x=>x!==f):[...fav,f];save();show()},'star');star.setAttribute('aria-label','Favourite '+f);return el('div','strip',b,star)}).sort((a,b)=>0));
+const fill=()=>list.replaceChildren(...L.filter(([f,g])=>(tab==='All'||g===tab)&&f.toLowerCase().includes(q.toLowerCase())).map(([f,g,t])=>{const b=btn('',()=>{shut();lastFont=f;if(range&&range.startContainer.isConnected)format('fontName',f);else{n.font=f;saveN();draw()}},'fontrow'+((n.font||'Noto Sans Tamil')===f?' on':''));const sm=el('small','',t);sm.style.fontFamily='"'+f+'"';b.append(el('span','',f,sm));const star=btn(fav.includes(f)?'★':'☆',()=>{S.favFonts=fav.includes(f)?fav.filter(x=>x!==f):[...fav,f];save();show()},'star');star.setAttribute('aria-label','Favourite '+f);return el('div','strip',b,star)}).sort((a,b)=>0));
 find.oninput=()=>{q=find.value;fill()};d.append(el('b','','Typography & Font Style'),find,el('div','strip',...['Tamil','English','Script','All'].map(x=>btn(x,()=>{tab=x;show()},tab===x?'pri':''))),list,btn('Close',shut));fill()})}
 function plain(n,box,set){const P=pages(n);pi=Math.min(pi,P.length-1);
 if(P.length>1)box.append(btn('⇅ Arrange pages',()=>arrangePages(n)));
@@ -419,9 +437,12 @@ if(P.length>1)box.append(sure('Delete page '+(i+1),()=>{P.splice(i,1);hist={};sa
 const panel=el('div','panel'),cur=P[pi],row=(...k)=>el('div','strip',...k);
 const color=(label,v,fn)=>{const c=el('input','');c.type='color';c.value=v;c.setAttribute('aria-label',label);c.oninput=()=>fn(c.value);return c};
 const fonts=['Noto Sans Tamil','Catamaran','Kavivanar','Meera Inimai','Caveat','Pacifico','serif','monospace'];
-if(tool==='text')panel.append(row(btn('Font ▾',()=>fontPicker(n)),choose('Size',[['','Size'],...[12,16,20,26,34,46].map(v=>[String(v),v+' px'])],'',v=>v&&format('fontSize',v)),color('Text colour','#111111',v=>format('foreColor',v))),
+if(tool==='text')panel.append(row((()=>{const f=btn((lastFont||n.font||'Noto Sans Tamil')+' ▾',()=>fontPicker(n),'fontbtn');f.style.fontFamily='"'+(lastFont||n.font||'Noto Sans Tamil')+'"';return f})(),choose('Size',[['','Size'],...[12,16,20,26,34,46].map(v=>[String(v),v+' px'])],'',v=>v&&format('fontSize',v)),color('Text colour','#111111',v=>format('foreColor',v))),
 row(choose('Paper',[['210/297','A4'],['148/210','A5'],['216/279','Letter']],n.paper||'210/297',v=>set('paper',v))));
-if(tool==='draw')panel.append(row(choose('Brush',[['pen','Pen'],['marker','Marker'],['highlight','Highlighter'],['dash','Dashed'],['erase','Eraser']],pen.type,v=>pen.type=v),choose('Tip',[['round','Round tip'],['square','Square tip']],pen.cap,v=>pen.cap=v),choose('Width',[2,5,10,18].map(v=>[String(v),'Width '+v]),String(pen.size),v=>pen.size=+v)),
+if(tool==='text'){const keep=b=>{b.onpointerdown=e=>e.preventDefault();return b},B=(label,cmd,name)=>{const b=keep(btn(label,()=>format(cmd),'fmt '+cmd));b.setAttribute('aria-label',name);return b};
+const hl=color('Highlight colour','#ffe066',v=>format('hiliteColor',v)),g1=color('Gradient start','#e11d48',v=>pen.g1=v),g2=color('Gradient end','#2563eb',v=>pen.g2=v);
+panel.append(row(B('B','bold','Bold'),B('I','italic','Italic'),B('U','underline','Underline'),el('label','mini-l','Highlight',hl)),row(g1,g2,keep(btn('Gradient',()=>gradient(pen.g1||'#e11d48',pen.g2||'#2563eb'))),keep(btn('✥ Move',()=>lift(cur)))),el('small','','Select text, then pinch with two fingers to resize. Tap an empty spot to type there.'))}
+if(tool==='draw')panel.append(row(choose('Brush',[['pen','Pen'],['marker','Marker'],['highlight','Highlighter'],['dash','Dashed'],['erase','Eraser']],pen.type,v=>pen.type=v),choose('Width',[2,5,10,18].map(v=>[String(v),'Width '+v]),String(pen.size),v=>pen.size=+v)),
 row(color('Colour',pen.c1,v=>pen.c1=v),color('Second colour',pen.c2,v=>pen.c2=v),btn(pen.grad?'Gradient ✓':'Gradient',()=>{pen.grad=!pen.grad;draw()})),row(btn('↶ Undo',()=>step(n,'u','r')),btn('↷ Redo',()=>step(n,'r','u'))));
 if(tool==='photo'){panel.append(el('small','','Add a photo to page '+(pi+1)+'. Drag to move, tap to resize.'),file('image/*',f=>shrink(f,1000,u=>{cur.pics.push({src:u,x:10,y:10,w:60});sp=cur.pics.length-1;saveN();draw()})));const q=cur.pics[sp];if(q)panel.append(row(btn('Smaller',()=>{q.w=Math.max(10,q.w-10);saveN();draw()}),btn('Bigger',()=>{q.w=Math.min(100,q.w+10);saveN();draw()}),btn('Remove',()=>{cur.pics.splice(sp,1);sp=-1;saveN();draw()})))}
 if(tool==='voice'){if(recorder)panel.append(recPanel());else panel.append(btn('{Voice}Record on page '+(pi+1),()=>startRec(cur,pi),'pri'))}
